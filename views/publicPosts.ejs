@@ -1,0 +1,121 @@
+<%- include("partials/header") %>
+
+<style>
+  .container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .page-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .page-title h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .page-title p {
+    color: #64748b;
+  }
+
+  .posts-list {
+    display: grid;
+    gap: 25px;
+  }
+
+  .post-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+  }
+
+  .post-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .post-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 10px;
+  }
+
+  .post-meta {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 15px;
+  }
+
+  .post-content {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.6;
+  }
+
+  .read-more {
+    display: inline-block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #4f46e5;
+    text-decoration: none;
+  }
+
+  .read-more:hover {
+    text-decoration: underline;
+  }
+
+  .empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 50px;
+  }
+</style>
+
+<div class="container">
+
+  <div class="page-title">
+    <h1>Explore Blogs </h1>
+    <p>Read what others are sharing</p>
+  </div>
+
+  <% if (posts.length === 0) { %>
+    <div class="empty">
+      <p>No blog posts available yet &#128546;</p>
+    </div>
+  <% } %>
+
+  <div class="posts-list">
+    <% posts.forEach(post => { %>
+      <div class="post-card">
+
+        <div class="post-title">
+          <%= post.title %>
+        </div>
+
+        <div class="post-meta">
+          By <%= post.author.username %> • 
+          <%= new Date(post.createdAt).toDateString() %>
+        </div>
+
+        <div class="post-content">
+          <%= post.content.substring(0, 200) %>...
+        </div>
+
+        <a href="/post/<%= post._id %>" class="read-more">
+          Read More →
+        </a>
+
+      </div>
+    <% }) %>
+  </div>
+
+</div>
+
+<%- include("partials/footer") %>
